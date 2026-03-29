@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CasinoProba | Premium Gaming Experience</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Roboto:wght@300;400;500&family=Bebas+Neue&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Splash Screen / Menu de Inicio -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <span class="casino-icon big">🎰</span>
+                <h1 class="logo">Casino<span>Proba</span></h1>
+                <p class="company-tag">BY SECLON COMPANY</p>
+            </div>
+            
+            <div class="splash-menu">
+                <h3>CONFIGURACIÓN DE VISTA</h3>
+                <div class="view-selector">
+                    <button class="btn-view selected" data-view="desktop">
+                        <span class="view-icon">💻</span>
+                        <span class="view-text">MODO COMPUTADORA</span>
+                    </button>
+                    <button class="btn-view" data-view="mobile">
+                        <span class="view-icon">📱</span>
+                        <span class="view-text">MODO MÓVIL</span>
+                    </button>
+                </div>
+                <button id="btn-start-casino" class="btn-play large">INGRESAR AL CASINO</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="global-bank">
+        <div class="bank-content">
+            <div class="brand">
+                <span class="casino-icon pulse">🎰</span>
+                <div class="brand-info">
+                    <div class="logo-text">CASINO<span>PROBA</span></div>
+                    <div class="company-tag">BY SECLON COMPANY</div>
+                </div>
+            </div>
+            <div class="balance-container">
+                <div class="coin-icon">
+                    <div class="coin-inner">
+                        <div class="coin-front">$</div>
+                        <div class="coin-back">$</div>
+                    </div>
+                </div>
+                <div class="balance-group">
+                    <span class="label">CREDITOS DISPONIBLES</span>
+                    <span id="global-balance" class="amount">$100,000</span>
+                </div>
+            </div>
+            <div id="rescue-timer" class="rescue-timer hidden">
+                RESCATE: <span id="timer-clock">23:59:59</span>
+            </div>
+        </div>
+    </nav>
+    <!-- Lobby View -->
+    <main id="lobby" class="view active">
+        <header class="lobby-header">
+            <button id="btn-reset-splash" class="btn-back" style="margin: 0 auto 2rem; display: flex;">
+                <span class="icon">🏠</span>
+                <span class="text">VOLVER AL INICIO</span>
+            </button>
+            <h1 class="logo">Casino<span>Proba</span></h1>
+            <p class="subtitle">Dominando el Azar a través de la Ciencia Estadística</p>
+        </header>
+
+        <section class="game-grid">
+            <!-- Juego 1 -->
+            <div class="game-card" data-game="1">
+                <div class="card-content">
+                    <span class="game-number">01</span>
+                    <h2>Cara o Cruz</h2>
+                    <p>¿Si sale cara muchas veces, la siguiente será cruz? Desmonta el mito de la memoria del azar.</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Juego 2 -->
+            <div class="game-card" data-game="2">
+                <div class="card-content">
+                    <span class="game-number">02</span>
+                    <h2>Ruleta Europea</h2>
+                    <p>La ruleta real y la ventaja de la casa. Demuestra por qué a largo plazo el casino siempre gana.</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Juego 3 -->
+            <div class="game-card" data-game="3">
+                <div class="card-content">
+                    <span class="game-number">03</span>
+                    <h2>Mayor o Menor</h2>
+                    <p>Si una carta no ha salido, ¿es más probable ahora? El engaño de los eventos independientes.</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Juego 4 -->
+            <div class="game-card" data-game="4">
+                <div class="card-content">
+                    <span class="game-number">04</span>
+                    <h2>Red de Contagio</h2>
+                    <p>Simulación de probabilidad condicional y eventos dependientes a través de una red social.</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Juego 5 -->
+            <div class="game-card" data-game="5">
+                <div class="card-content">
+                    <span class="game-number">05</span>
+                    <h2>Tómbola de Premios</h2>
+                    <p>Tómbola de probabilidad fija. ¿Intentarlo más veces garantiza el éxito o es solo una ilusión?</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Juego 6 -->
+            <div class="game-card" data-game="6">
+                <div class="card-content">
+                    <span class="game-number">06</span>
+                    <h2>Blackjack 21</h2>
+                    <p>El clásico juego de cartas. ¿Podrás acercarte a 21 sin pasarte y vencer al crupier?</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Juego 10 -->
+            <div class="game-card" data-game="10">
+                <div class="card-content">
+                    <span class="game-number">10</span>
+                    <h2>Cofres de Botín (Lootbox)</h2>
+                    <p>Estilo Gacha: La dificultad real de obtener objetos legendarios y la probabilidad acumulada.</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Juego 9 -->
+            <div class="game-card" data-game="9">
+                <div class="card-content">
+                    <span class="game-number">09</span>
+                    <h2>Carreras de Caballos</h2>
+                    <p>Apuesta por tu corcel favorito en esta emocionante carrera de pura sangre.</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Juego 7 -->
+            <div class="game-card" data-game="7">
+                <div class="card-content">
+                    <span class="game-number">07</span>
+                    <h2>Patrones del Azar</h2>
+                    <p>Análisis de patrones inexistentes en tiempo real con gráficas de Chart.js.</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+            </div>
+
+            <!-- Juego 8 -->
+            <div class="game-card" data-game="8">
+                <div class="card-content">
+                    <span class="game-number">08</span>
+                    <h2>Tragamonedas (Slots)</h2>
+                    <p>Tragamonedas y el efecto "casi ganar". Cómo la percepción engaña a la probabilidad real.</p>
+                    <button class="btn-play">Jugar Ahora</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Game Views -->
+    <section id="game-view" class="view">
+        <header class="game-header">
+            <button id="btn-back" class="btn-back">
+                <span class="icon">←</span>
+                <span class="text">VOLVER AL LOBBY</span>
+            </button>
+            <h2 id="game-title">Nombre del Juego</h2>
+            <button id="btn-help" class="btn-help" title="Cómo jugar">?</button>
+        </header>
+        <div id="game-container" class="game-container">
+            <!-- El contenido del juego se cargará aquí dinámicamente -->
+            <div class="placeholder-msg">Preparando mesa de juego...</div>
+        </div>
+    </section>
+
+    <!-- Modal de Instrucciones -->
+    <div id="modal-help" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 id="help-title" class="gold-text">Instrucciones</h2>
+            <div id="help-body" class="help-body">
+                <!-- Texto de ayuda dinámico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/bank.js"></script>
+    <script src="js/lobby.js"></script>
+</body>
+</html>
